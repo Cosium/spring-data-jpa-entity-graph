@@ -48,17 +48,15 @@ public class Generator extends AbstractProcessor {
 
     roundEnv.getElementsAnnotatedWith(StaticMetamodel.class).stream()
         .map(TypeElement.class::cast)
-        .map(
-            typeElement ->
-                new MetamodelClass(requireNonNull(elements), requireNonNull(types), typeElement))
+        .map(typeElement ->
+            new MetamodelClass(requireNonNull(elements), requireNonNull(types), typeElement))
         .map(MetamodelClass::createEntityGraph)
-        .forEach(
-            entityGraph -> {
-              if (!writtenEntityGraphs.add(entityGraph)) {
-                return;
-              }
-              entityGraph.writeTo(requireNonNull(filer));
-            });
+        .forEach(entityGraph -> {
+          if (!writtenEntityGraphs.add(entityGraph)) {
+            return;
+          }
+          entityGraph.writeTo(requireNonNull(filer));
+        });
 
     return ALLOW_OTHER_PROCESSORS_TO_CLAIM_ANNOTATIONS;
   }
